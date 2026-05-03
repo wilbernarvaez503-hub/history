@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nuestra historia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro" id="intro">
+        <div class="intro__stars" aria-hidden="true"></div>
+        <div class="intro__content">
+          <aside class="profile-card" id="profileCard" aria-label="Perfil de pareja">
+            <div class="profile-card__header">
+              <p>Conexion privada</p>
+              <h2>Tu perfil</h2>
+            </div>
+
+            <form class="profile-form" id="registerForm">
+              <label for="profileName">Tu nombre</label>
+              <div class="profile-form__row">
+                <input id="profileName" name="name" type="text" maxlength="40" placeholder="Ej: William" required />
+                <button type="submit">Crear mi codigo</button>
+              </div>
+            </form>
+
+            <div class="profile-ready hidden" id="profileReady">
+              <span>Tu codigo para compartir</span>
+              <strong id="shareCode">------</strong>
+              <button id="copyCode" type="button">Copiar codigo</button>
+            </div>
+
+            <form class="profile-form" id="pairForm">
+              <label for="partnerCode">Anadir amigo/pareja con su codigo</label>
+              <div class="profile-form__row">
+                <input id="partnerCode" name="code" type="text" maxlength="12" placeholder="Codigo de tu pareja" required disabled />
+                <button type="submit">Conectar</button>
+              </div>
+            </form>
+
+            <p class="profile-status" id="profileStatus">Primero crea tu codigo. Luego puedes pegar el codigo que te mande tu pareja.</p>
+          </aside>
+
+          <button class="intro__button" id="openBookButton" type="button">
+            <span>Nuestra historia</span>
+            <small>Toca para abrir el album</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="album hidden" id="album" aria-label="Album de recuerdos">
+        <header class="topbar">
+          <div>
+            <p class="topbar__eyebrow">Album privado</p>
+            <h1>Nuestra historia</h1>
+          </div>
+
+          <div class="topbar__actions">
+            <button class="notify-button" id="enableNotifications" type="button">
+              Activar avisos
+            </button>
+            <button class="icon-button" id="prevPage" type="button" title="Pagina anterior">
+              <span aria-hidden="true">‹</span>
+            </button>
+            <div class="page-counter">
+              <span id="currentPageLabel">1</span>
+              <span>/</span>
+              <span id="totalPagesLabel">100</span>
+            </div>
+            <button class="icon-button" id="nextPage" type="button" title="Pagina siguiente">
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="book-wrap" id="bookWrap">
+          <article class="book opening" id="book">
+            <div class="book__cover" aria-hidden="true">
+              <span>Nuestra historia</span>
+            </div>
+
+            <div class="page page--left" aria-hidden="true">
+              <div class="page__shadow"></div>
+            </div>
+
+            <div class="page page--right" id="pageSurface">
+              <div class="page__shadow"></div>
+              <div class="page__content" id="pageContent"></div>
+              <button class="add-button" id="addButton" type="button" title="Agregar recuerdo">
+                +
+              </button>
+            </div>
+
+            <div class="turn-page" id="turnPage" aria-hidden="true"></div>
+          </article>
+        </div>
+
+        <div class="add-menu hidden" id="addMenu" aria-label="Menu para agregar recuerdos">
+          <button id="addPhoto" type="button">Agregar foto</button>
+          <button id="addText" type="button">Agregar texto</button>
+          <button id="clearPage" type="button">Limpiar pagina</button>
+        </div>
+
+        <input id="photoInput" type="file" accept="image/*" multiple hidden />
+      </section>
+    </main>
+
+    <template id="textEditorTemplate">
+      <form class="text-editor">
+        <label for="memoryText">Escribe un recuerdo</label>
+        <textarea id="memoryText" rows="6" placeholder="Ej: Nuestro primer paseo..."></textarea>
+        <div class="text-editor__actions">
+          <button type="button" data-close>Cancelar</button>
+          <button type="submit">Guardar</button>
+        </div>
+      </form>
+    </template>
+
+    <div class="modal hidden" id="textModal" role="dialog" aria-modal="true">
+      <div class="modal__panel" id="modalPanel"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
